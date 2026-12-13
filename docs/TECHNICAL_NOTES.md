@@ -50,7 +50,7 @@ The loader records both `requested_date` and `api_rate_date`. The API may return
 - Track sales buckets in the SQL count invoice-line occurrences, not summed quantities.
 - Yearly growth uses `LAG`, which compares the previous available row; it is only a consecutive-year comparison when years have no gaps.
 - The saved duration/revenue calculation reports correlation near 0.15. It groups by track name and duration, so it is not guaranteed to represent unique track IDs, and it does not establish causation.
-- The recommendation section is an exploratory rule-based prototype, not a trained or evaluated recommendation model. Its current ranking uses invoice totals after a line-level join; the spending calculation needs line amounts before interpreting the rankings as genre revenue. No recommendation accuracy or commercial uplift is claimed.
+- The recommendation section is an exploratory rule-based prototype, not a trained or evaluated recommendation model. No recommendation accuracy or commercial uplift is claimed.
 - Spending segments use fixed total-spend thresholds. They do not model recency, frequency, margin, or future value.
 
 ## Additional query output
