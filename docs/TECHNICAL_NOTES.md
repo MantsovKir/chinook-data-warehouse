@@ -20,25 +20,60 @@ The database can run on a PostgreSQL host such as Supabase. The warehouse SQL is
 
 Do not sum invoice totals after joining invoices to multiple invoice lines: this repeats invoice revenue. Use line amounts for track- or genre-level sales. Playlist joins can also duplicate tracks across playlists.
 
-## Reproduction prerequisites
+## Reproduce the project
 
-The source staging database is not included. Before running the project, provide the required `stg` tables and columns referenced by [the warehouse script](../sql_part/01_create_dwh_schema.sql), including the project-specific `departmentid` on employees.
+### Restore the saved staging data
 
-The small department input files are included under `python_part/data/raw/`. Configure the variables described in `python_part/.env.example`; keep the real credentials out of Git.
+Follow the commands in [Run locally](../README.md#run-locally), using a new dedicated database. The [snapshot](../data/chinook_stg.sql) includes the project-specific employee `departmentid` and both Python enrichment tables, so rerunning the loaders is optional.
 
-From `python_part/`:
+The dump was exported from PostgreSQL 17.11 using pg_dump 18.0. Restore it with PostgreSQL 18 `psql`; it contains `COPY FROM stdin` data and psql commands such as `\\restrict`, so do not run it as an ordinary query in a database editor. Local restore, warehouse creation, and the analytical SQL were successfully run by the project owner on PostgreSQL 18 on 14 December 2026.
+
+On macOS with the PostgreSQL installer, client tools may be in `/Library/PostgreSQL/18/bin`. Use the full path to each command if that directory is not on PATH.
+
+Expected staging row counts:
+
+| Table | Rows |
+|---|---:|
+| `stg.customer` | 657 |
+| `stg.invoice` | 3,811 |
+| `stg.invoiceline` | 13,463 |
+| `stg.currency_rates` | 1,592 |
+| `stg.department_budget` | 3 |
+
+### Run the Python notebook
+
+From the repository root:
 
 ```bash
-python -m pip install -r requirements.txt
-cp -n .env.example .env
-# Set local database credentials in .env before running:
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r python_part/requirements.txt ipykernel
+cp -n python_part/.env.example python_part/.env
+```
+
+Set `DB_HOST=localhost`, `DB_PORT=5432`, `DB_NAME=chinook_portfolio_test`, `DB_USER=postgres`, and your local password in `python_part/.env`. Keep credentials out of Git.
+
+Start Jupyter from the notebook directory so the relative import path resolves:
+
+```bash
+cd python_part/notebooks
+python -m jupyter notebook chinook_python_analysis.ipynb
+```
+
+For VS Code, select the repository's `.venv` kernel and ensure the notebook working directory is `python_part/notebooks/`. The saved source-warehouse outputs were refreshed on 14 December 2026; rerunning Python against the restored local database is a separate check.
+
+### Optionally refresh enrichment data
+
+The small department input files are included under `python_part/data/raw/`. From `python_part/`, with the environment activated and database variables configured:
+
+```bash
 python python/load_department_budget.py
 python python/load_currency_rates.py
 ```
 
-The exchange-rate script needs `stg.invoice` first. Once both enrichment tables exist, run the warehouse SQL and then the analytical SQL against the configured database. The warehouse script drops and recreates its DWH tables; the Python loaders replace their staging targets. Use a project database, not a database containing unrelated work.
+The exchange-rate script needs `stg.invoice` first and requires network access. These loaders replace their staging targets; skip them to retain the snapshot's enrichment values. After refreshing enrichment data, rebuild the warehouse with `sql_part/01_create_dwh_schema.sql`.
 
-Open the analysis notebook from `python_part/notebooks/`, because its import path is based on the notebook working directory.
+The warehouse script drops and recreates its DWH tables. Use a dedicated project database.
 
 ## Exchange-rate interpretation
 
