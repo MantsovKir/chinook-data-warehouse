@@ -53,6 +53,18 @@ The loader records both `requested_date` and `api_rate_date`. The API may return
 - The recommendation section is an exploratory rule-based prototype, not a trained or evaluated recommendation model. No recommendation accuracy or commercial uplift is claimed.
 - Spending segments use fixed total-spend thresholds. They do not model recency, frequency, margin, or future value.
 
+## Recommendation checks
+
+The recommendation cell uses invoice-line revenue for both customer genre preferences and track rankings. Reference joins require unique invoice and track keys, and missing reference data stops the calculation. Recommendations exclude purchased tracks and return at most three tracks per selected genre, with deterministic tie ordering.
+
+Run the regression checks from the repository root after installing the Python dependencies:
+
+```bash
+python -m unittest discover -s python_part/tests -v
+```
+
+These checks use controlled purchase data and execute the recommendation cell from the notebook. To refresh the project results, run the notebook against the source warehouse. The recommendation cell has no saved output until it is rerun.
+
 ## Additional query output
 
 The original SQL-result screenshots remain available as supporting material in [the screenshots folder](../screenshots). The main README uses charts and links to executable source instead of embedding database editor captures.
