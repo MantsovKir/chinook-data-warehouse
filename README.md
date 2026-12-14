@@ -1,6 +1,6 @@
 # Chinook Sales & Customer Analytics
 
-A portfolio project that turns a Chinook music-store dataset into a PostgreSQL analytical warehouse and explores sales, customer spending, and catalog performance with SQL and Python.
+PostgreSQL analytical warehouse built on the Chinook music-store dataset, with SQL and Python analysis of sales, customer spending, and catalog performance.
 
 Python loads department budgets and historical USD-to-ILS exchange rates. SQL builds invoice and invoice-line facts with supporting dimensions; a notebook uses these tables for analysis and charts.
 
@@ -45,8 +45,23 @@ The warehouse separates invoice-level revenue from invoice-line sales. Customer,
 
 ![Warehouse entity relationship diagram](screenshots/erd_diagram.png)
 
+## Run locally
+
+The included [staging snapshot](data/chinook_stg.sql) contains all 13 staging tables, including department budgets and historical exchange rates. No Supabase account or API request is needed for the SQL workflow.
+
+With a running PostgreSQL server and PostgreSQL 18 client tools on your PATH, run from the repository root:
+
+```bash
+createdb -h localhost -p 5432 -U postgres chinook_portfolio_test
+psql -X -h localhost -p 5432 -U postgres -d chinook_portfolio_test -v ON_ERROR_STOP=1 --single-transaction -f data/chinook_stg.sql
+psql -X -h localhost -p 5432 -U postgres -d chinook_portfolio_test -v ON_ERROR_STOP=1 --single-transaction -f sql_part/01_create_dwh_schema.sql
+psql -X -h localhost -p 5432 -U postgres -d chinook_portfolio_test -v ON_ERROR_STOP=1 -P pager=off -f sql_part/02_analysis_queries.sql
+```
+
+Use a new, dedicated database: the snapshot creates `stg`, and the warehouse script recreates its DWH tables. These steps were run successfully by the project owner on local PostgreSQL 18. For Python setup and validation details, see [Technical notes](docs/TECHNICAL_NOTES.md#reproduce-the-project).
+
 ## Scope and limitations
 
-This is a learning and portfolio dataset, not a live commercial system. The repository includes transformations, analysis, and saved outputs; the operational staging database must be provisioned separately to rerun them. Historical findings describe the project dataset and should not be treated as conclusions about the wider music market.
+This is a learning and portfolio dataset, not a live commercial system. The repository includes transformations, analysis, and saved outputs; a staging snapshot is included to rebuild the warehouse in your own PostgreSQL database. Historical findings describe the project dataset and should not be treated as conclusions about the wider music market.
 
-[Kyrylo Mantsov on LinkedIn](https://www.linkedin.com/in/kyrylo-mantsov-259ba4168)
+**Contact:** [Kyrylo Mantsov on LinkedIn](https://www.linkedin.com/in/kyrylo-mantsov-259ba4168)
