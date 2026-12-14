@@ -6,6 +6,10 @@ Python loads department budgets and historical USD-to-ILS exchange rates. SQL bu
 
 **Tools:** PostgreSQL, Python, Pandas, SQLAlchemy, Requests, Matplotlib, and Seaborn.
 
+## Dataset
+
+The source was supplied as a ready-made educational Chinook database. This version contains 657 customers and invoices dated 2018–2022. The project adds warehouse transformations, enrichment, and analysis; it does not generate the source customers or purchases.
+
 ## Questions explored
 
 - Which countries and customers generate the most revenue?
@@ -25,9 +29,9 @@ These are descriptive spending bands, not a predictive customer-lifetime-value m
 
 ### Monthly revenue
 
-Across **60 months (January 2018–December 2022)**, recorded revenue totals **$13,856.37**. The highest-revenue month is **October 2021: $336.75 from 83 invoices**; the lowest is **December 2022: $162.39 from 41 invoices**. Comparing invoice counts alongside revenue helps distinguish changes in purchase volume from changes in average invoice value.
+Across **60 months (January 2018–December 2022)**, recorded revenue totals **$13,856.37**. The highest-revenue month is **October 2021: $336.75 from 83 invoices**; the lowest is **December 2022: $162.39 from 41 invoices**.
 
-The notebook charts monthly revenue in both USD and ILS.
+Monthly revenue ranges from **$162.39 to $336.75**. The notebook charts revenue in both USD and ILS.
 
 ![Monthly revenue by year in USD and ILS](screenshots/python_analysis_03_monthly_revenue_trends.png)
 
@@ -60,7 +64,7 @@ psql -X -h localhost -p 5432 -U postgres -d chinook_portfolio_test -v ON_ERROR_S
 psql -X -h localhost -p 5432 -U postgres -d chinook_portfolio_test -v ON_ERROR_STOP=1 -P pager=off -f sql_part/02_analysis_queries.sql
 ```
 
-Use a new, dedicated database: the snapshot creates `stg`, and the warehouse script recreates its DWH tables. These steps were run successfully by the project owner on local PostgreSQL 18. For Python setup and validation details, see [Technical notes](docs/TECHNICAL_NOTES.md#reproduce-the-project).
+Use a new, dedicated database: the snapshot creates `stg`, and the warehouse script recreates its DWH tables. For Python setup and validation details, see [Technical notes](docs/TECHNICAL_NOTES.md#reproduce-the-project).
 
 ## Scope and limitations
 
