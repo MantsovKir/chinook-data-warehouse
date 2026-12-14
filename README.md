@@ -25,7 +25,9 @@ These are descriptive spending bands, not a predictive customer-lifetime-value m
 
 ### Monthly revenue
 
-The notebook compares monthly revenue across years in USD and ILS. The charts show variation over time; they do not establish recurring seasonality or explain its causes.
+Across **60 months (January 2018–December 2022)**, recorded revenue totals **$13,856.37**. The highest-revenue month is **October 2021: $336.75 from 83 invoices**; the lowest is **December 2022: $162.39 from 41 invoices**. Comparing invoice counts alongside revenue helps distinguish changes in purchase volume from changes in average invoice value.
+
+The notebook charts monthly revenue in both USD and ILS.
 
 ![Monthly revenue by year in USD and ILS](screenshots/python_analysis_03_monthly_revenue_trends.png)
 
