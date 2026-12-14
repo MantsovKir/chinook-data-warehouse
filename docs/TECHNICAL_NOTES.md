@@ -22,11 +22,13 @@ Do not sum invoice totals after joining invoices to multiple invoice lines: this
 
 ## Reproduce the project
 
+Tested with PostgreSQL 18 and Python 3.12.
+
 ### Restore the saved staging data
 
 Follow the commands in [Run locally](../README.md#run-locally), using a new dedicated database. The [snapshot](../data/chinook_stg.sql) includes the project-specific employee `departmentid` and both Python enrichment tables, so rerunning the loaders is optional.
 
-The dump was exported from PostgreSQL 17.11 using pg_dump 18.0. Restore it with PostgreSQL 18 `psql`; it contains `COPY FROM stdin` data and psql commands such as `\restrict`, so do not run it as an ordinary query in a database editor. Local restore, warehouse creation, and the analytical SQL were successfully run by the project owner on PostgreSQL 18 on 14 December 2026.
+The dump was exported from PostgreSQL 17.11 using pg_dump 18.0. Restore it with PostgreSQL 18 `psql`; it contains `COPY FROM stdin` data and psql commands such as `\restrict`, so do not run it as an ordinary query in a database editor.
 
 On macOS with the PostgreSQL installer, client tools may be in `/Library/PostgreSQL/18/bin`. Use the full path to each command if that directory is not on PATH.
 
@@ -60,7 +62,7 @@ cd python_part/notebooks
 python -m jupyter notebook chinook_python_analysis.ipynb
 ```
 
-For VS Code, select the repository's `.venv` kernel and ensure the notebook working directory is `python_part/notebooks/`. On 14 December 2026, the project owner ran all notebook code cells successfully against the restored local PostgreSQL 18 database and pushed the refreshed outputs. All 17 code cells have execution counts, including the recommendation preview, with no saved error outputs.
+For VS Code, select the repository's `.venv` kernel and ensure the notebook working directory is `python_part/notebooks/`.
 
 ### Optionally refresh enrichment data
 
@@ -98,7 +100,7 @@ Run the regression checks from the repository root after installing the Python d
 python -m unittest discover -s python_part/tests -v
 ```
 
-These checks use controlled purchase data and execute the recommendation cell from the notebook. On 14 December 2026, the project owner reran all notebook code cells against both the source warehouse and the restored local database. The saved notebook contains outputs for every code cell, including the recommendation preview, with no error outputs.
+These checks use controlled purchase data and execute the recommendation cell from the notebook.
 
 ## Additional query output
 
