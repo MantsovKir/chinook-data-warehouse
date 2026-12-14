@@ -63,7 +63,7 @@ Run the regression checks from the repository root after installing the Python d
 python -m unittest discover -s python_part/tests -v
 ```
 
-These checks use controlled purchase data and execute the recommendation cell from the notebook. To refresh the project results, run the notebook against the source warehouse. The recommendation cell has no saved output until it is rerun.
+These checks use controlled purchase data and execute the recommendation cell from the notebook. On 14 December 2026, the project owner reran all notebook code cells against the source warehouse. The saved notebook contains outputs for every code cell, including the recommendation preview, with no error outputs.
 
 ## Additional query output
 
